@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exeter Exotics</title>
+<meta name="description" content="Exeter Exotics, 3 Market Street, Exeter. Independent family run reptile and exotic pet shop, established 2011.">
+<style>
+  :root{
+    --jungle:#0f1a12; --jungle-deep:#0a120c;
+    --scale:#dfe6d8; --scale-dim:#8ba084;
+    --amber:#e08a2c; --amber-deep:#b3661a;
+    --line:rgba(223,230,216,0.14); --card:#16241a;
+    --shadow:0 22px 48px -26px rgba(0,0,0,0.65);
+    --display:"Segoe UI",Arial,sans-serif;
+    --sans:"Segoe UI",Helvetica,Arial,sans-serif;
+    --mono:"Courier New",Courier,monospace;
+  }
+  :root[data-theme="light"]{
+    --jungle:#eef2ea; --jungle-deep:#f7faf5;
+    --scale:#16241a; --scale-dim:#4e6350;
+    --amber:#b3661a; --line:rgba(22,36,26,0.14);
+    --card:#ffffff;
+    --shadow:0 22px 48px -30px rgba(16,26,18,0.25);
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]){
+      --jungle:#eef2ea; --jungle-deep:#f7faf5;
+      --scale:#16241a; --scale-dim:#4e6350;
+      --amber:#b3661a; --line:rgba(22,36,26,0.14);
+      --card:#ffffff;
+      --shadow:0 22px 48px -30px rgba(16,26,18,0.25);
+    }
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation-duration:.01ms !important; transition-duration:.01ms !important;} }
+  body{ margin:0; background:var(--jungle); color:var(--scale); font-family:var(--sans); font-size:17px; line-height:1.65;
+    background-image:
+      linear-gradient(30deg, var(--line) 12%, transparent 12.5%, transparent 87%, var(--line) 87.5%, var(--line)),
+      linear-gradient(150deg, var(--line) 12%, transparent 12.5%, transparent 87%, var(--line) 87.5%, var(--line)),
+      linear-gradient(30deg, var(--line) 12%, transparent 12.5%, transparent 87%, var(--line) 87.5%, var(--line)),
+      linear-gradient(150deg, var(--line) 12%, transparent 12.5%, transparent 87%, var(--line) 87.5%, var(--line));
+    background-size:52px 90px;
+    background-position:0 0, 0 0, 26px 45px, 26px 45px;
+  }
+  a{ color:inherit; }
+  .wrap{ max-width:920px; margin:0 auto; padding:0 32px; }
+
+  header{ position:sticky; top:0; z-index:40; background:var(--jungle); border-bottom:2px solid var(--amber); }
+  .nav-row{ display:flex; align-items:center; justify-content:space-between; padding:22px 32px; max-width:920px; margin:0 auto; }
+  .brand{ text-decoration:none; display:flex; flex-direction:column; gap:2px; }
+  .brand-name{ font-weight:800; font-size:21px; letter-spacing:.01em; text-transform:uppercase; }
+  .brand-tag{ font-family:var(--mono); font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--amber); }
+  nav.links{ display:flex; gap:26px; font-size:12px; letter-spacing:.1em; text-transform:uppercase; font-weight:600; }
+  nav.links a{ text-decoration:none; color:var(--scale-dim); }
+  nav.links a:hover{ color:var(--amber); }
+  @media (max-width:640px){ nav.links{ display:none; } }
+
+  .hero{ padding:84px 0 60px; }
+  .eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--amber); margin:0 0 18px; }
+  h1{ font-weight:800; font-size:clamp(34px,6vw,58px); line-height:1.05; margin:0 0 22px; max-width:13ch; }
+  .lede{ font-size:19px; color:var(--scale-dim); max-width:54ch; margin:0 0 34px; }
+  .cta-row{ display:flex; gap:16px; flex-wrap:wrap; }
+  .btn{ display:inline-block; padding:14px 26px; border-radius:3px; text-decoration:none; font-size:13px; letter-spacing:.08em; text-transform:uppercase; font-weight:700; }
+  .btn-primary{ background:var(--amber); color:var(--jungle-deep); }
+  .btn-ghost{ border:1px solid var(--line); color:var(--scale); }
+
+  section{ padding:56px 0; border-top:1px solid var(--line); }
+  h2{ font-weight:800; font-size:27px; margin:0 0 28px; text-transform:uppercase; letter-spacing:.01em; }
+  .grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+  @media (max-width:640px){ .grid{ grid-template-columns:1fr; } }
+  .card{ background:var(--card); border:1px solid var(--line); border-top:3px solid var(--amber); border-radius:6px; padding:26px 24px; box-shadow:var(--shadow); }
+  .card h3{ margin:0 0 8px; font-size:18px; font-weight:700; }
+  .card p{ margin:0; color:var(--scale-dim); font-size:15px; }
+
+  .placeholder-shot{ aspect-ratio:16/9; border-radius:6px; border:1px dashed var(--line); display:flex; align-items:center; justify-content:center; color:var(--scale-dim); font-size:13px; letter-spacing:.06em; text-transform:uppercase; font-family:var(--mono); margin-bottom:30px; }
+
+  .info-list{ list-style:none; padding:0; margin:0; display:grid; gap:14px; }
+  .info-list li{ display:flex; gap:14px; font-size:15px; }
+  .info-list b{ min-width:110px; color:var(--amber); font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase; padding-top:2px; }
+
+  footer{ padding:44px 0 60px; border-top:1px solid var(--line); color:var(--scale-dim); font-size:13px; }
+  footer a{ color:var(--amber); text-decoration:none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-row">
+    <a class="brand" href="#top">
+      <span class="brand-name">Exeter Exotics</span>
+      <span class="brand-tag">Reptile &amp; Exotic Pet Shop</span>
+    </a>
+    <nav class="links">
+      <a href="#shop">The shop</a>
+      <a href="#about">About</a>
+      <a href="#visit">Visit</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero" id="top">
+      <p class="eyebrow">Market Street, Exeter</p>
+      <h1>Exeter's independent reptile shop.</h1>
+      <p class="lede">Family run since 2011, Exeter Exotics stocks a wide range of livestock, dry goods and live and frozen foods for reptile and exotic pet keepers.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:contact@exeterexotics.co.uk">Get in touch</a>
+        <a class="btn btn-ghost" href="#visit">Find us</a>
+      </div>
+    </section>
+
+    <section id="shop">
+      <h2>In the shop</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Livestock</h3>
+          <p>A wide variety of reptiles and exotic pets, responsibly kept.</p>
+        </div>
+        <div class="card">
+          <h3>Live &amp; frozen food</h3>
+          <p>Everything you need to feed your animals properly.</p>
+        </div>
+        <div class="card">
+          <h3>Dry goods</h3>
+          <p>Vivariums, heating, lighting and general supplies.</p>
+        </div>
+        <div class="card">
+          <h3>Advice</h3>
+          <p>Friendly, knowledgeable help for new and experienced keepers alike.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About the shop</h2>
+      <div class="placeholder-shot">Shop photos coming soon</div>
+      <p class="lede" style="margin-bottom:0;">Exeter Exotics has been serving Exeter's reptile and exotic pet keepers since 2011, from its shop on Market Street in the city centre.</p>
+    </section>
+
+    <section id="visit">
+      <h2>Visit</h2>
+      <ul class="info-list">
+        <li><b>Address</b> 3 Market Street, Exeter EX1 1BP</li>
+        <li><b>Phone</b> 01392 213480</li>
+        <li><b>Email</b> contact@exeterexotics.co.uk</li>
+        <li><b>Hours</b> Mon&ndash;Sat 10am&ndash;5:30pm, Sun 11am&ndash;4pm</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; Exeter Exotics. Site built by <a href="https://github.com/noimnotnoah" target="_blank" rel="noopener">Noah Tolly</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>
